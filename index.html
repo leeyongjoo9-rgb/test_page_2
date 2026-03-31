@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNISTART | 대학 창업동아리</title>
+    <meta
+      name="description"
+      content="아이디어를 현실로 만드는 대학 창업동아리 UNISTART. 프로젝트, 멘토링, 네트워킹을 통해 창업을 함께 시작하세요."
+    />
+
+    <style>
+      /* ===== Design Tokens ===== */
+      :root {
+        --bg: #f5f7ff;
+        --surface: #ffffff;
+        --text: #1f2440;
+        --muted: #5d6385;
+        --primary: #4f46e5;
+        --primary-strong: #3f37c9;
+        --secondary: #06b6d4;
+        --card-border: #e4e7f5;
+        --shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --max-width: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth; /* JS 미지원 환경에서도 부드러운 스크롤 */
+      }
+
+      body {
+        margin: 0;
+        font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, #f9faff 0%, #f3f5ff 35%, #f9faff 100%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(92%, var(--max-width));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 5.5rem 0;
+      }
+
+      .section-title {
+        font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+        margin: 0 0 0.8rem;
+      }
+
+      .section-subtitle {
+        margin: 0 0 2rem;
+        color: var(--muted);
+      }
+
+      /* ===== Header ===== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(90, 96, 140, 0.12);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-name {
+        font-weight: 800;
+        font-size: 1.1rem;
+        letter-spacing: 0.4px;
+      }
+
+      .brand-slogan {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .nav-toggle {
+        display: none;
+        border: none;
+        background: transparent;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        padding: 0.45rem 0.7rem;
+        border-radius: 9px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        background: #eef0ff;
+        color: var(--primary);
+      }
+
+      /* ===== Buttons ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: none;
+        border-radius: 999px;
+        padding: 0.9rem 1.35rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+
+      .btn-primary {
+        color: white;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 24px rgba(79, 70, 229, 0.25);
+      }
+
+      .btn-outline {
+        border: 1px solid #ced3f7;
+        background: #fff;
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: #f1f3ff;
+      }
+
+      /* ===== Hero ===== */
+      .hero {
+        padding: 6.5rem 0 5.5rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: #e9ecff;
+        color: var(--primary-strong);
+        font-size: 0.82rem;
+        border-radius: 999px;
+        padding: 0.35rem 0.8rem;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        margin: 1rem 0;
+        font-size: clamp(2rem, 5.3vw, 3.4rem);
+        line-height: 1.15;
+      }
+
+      .hero p {
+        margin: 0 0 1.6rem;
+        color: var(--muted);
+        max-width: 58ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-card {
+        background: linear-gradient(165deg, #ffffff, #eef1ff);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--card-border);
+        padding: 1.4rem;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card h3 {
+        margin-top: 0;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+
+      .stat-item {
+        background: white;
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-md);
+        padding: 0.9rem;
+      }
+
+      .stat-item strong {
+        display: block;
+        font-size: 1.3rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-lg);
+        padding: 1.2rem;
+        box-shadow: 0 6px 16px rgba(30, 36, 80, 0.05);
+      }
+
+      .card h3 {
+        margin: 0.2rem 0 0.4rem;
+      }
+
+      .icon {
+        width: 42px;
+        height: 42px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #ecf0ff;
+        color: var(--primary);
+        font-size: 1.2rem;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .timeline-item {
+        background: #fff;
+        border: 1px solid var(--card-border);
+        border-left: 4px solid var(--primary);
+        border-radius: 12px;
+        padding: 1rem 1rem 1rem 1.1rem;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .contact-box {
+        background: #fff;
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-lg);
+        padding: 1.2rem;
+      }
+
+      .contact-list {
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+
+      /* ===== Scroll Animation ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .site-footer {
+        margin-top: 2rem;
+        border-top: 1px solid rgba(99, 106, 156, 0.18);
+        padding: 2rem 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 930px) {
+        .hero-grid,
+        .cards,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 5rem;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .nav-toggle {
+          display: block;
+        }
+
+        .nav-menu {
+          position: absolute;
+          top: 72px;
+          right: 4%;
+          background: #fff;
+          border: 1px solid var(--card-border);
+          border-radius: 12px;
+          padding: 0.5rem;
+          display: none;
+          flex-direction: column;
+          align-items: stretch;
+          min-width: 180px;
+          box-shadow: 0 10px 20px rgba(40, 47, 84, 0.12);
+        }
+
+        .nav-menu.open {
+          display: flex;
+        }
+
+        .nav-link {
+          padding: 0.65rem 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 헤더: 동아리 이름, 슬로건, 네비게이션 -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="홈으로 이동">
+          <span class="brand-name">UNISTART 창업동아리</span>
+          <span class="brand-slogan">아이디어가 팀이 되고, 팀이 스타트업이 되는 곳</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">☰</button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="주요 메뉴">
+          <a class="nav-link" href="#about">소개</a>
+          <a class="nav-link" href="#activities">활동</a>
+          <a class="nav-link" href="#recruitment">모집</a>
+          <a class="nav-link" href="#contact">문의</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 메인 배너 / Hero 섹션 -->
+      <section class="hero section reveal">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-badge">🚀 2026 상반기 신규 멤버 모집 중</span>
+            <h1>아이디어를 현실로 만드는 곳,<br />UNISTART</h1>
+            <p>
+              창업에 관심 있는 대학생이 모여 문제를 발견하고, 팀을 만들고,
+              시장 검증까지 해보는 실전형 창업 커뮤니티입니다.
+            </p>
+            <div class="hero-actions">
+              <a href="#recruitment" class="btn btn-primary">지금 지원하기</a>
+              <a href="#activities" class="btn btn-outline">활동 둘러보기</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="동아리 핵심 지표">
+            <h3>UNISTART 한눈에 보기</h3>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <strong>85+</strong>
+                <span>누적 활동 멤버</span>
+              </div>
+              <div class="stat-item">
+                <strong>24</strong>
+                <span>진행 프로젝트</span>
+              </div>
+              <div class="stat-item">
+                <strong>9</strong>
+                <span>수상/선정 이력</span>
+              </div>
+              <div class="stat-item">
+                <strong>5</strong>
+                <span>실제 창업 팀</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 동아리 소개 -->
+      <section id="about" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">동아리 소개</h2>
+          <p class="section-subtitle">
+            단순한 스펙이 아닌, 문제 해결과 실행을 통해 성장을 만드는 동아리입니다.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <div class="icon">🎯</div>
+              <h3>동아리 목적</h3>
+              <p>
+                캠퍼스와 사회의 문제를 창업적 관점으로 해결할 수 있는 학생 창업가를
+                양성합니다.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">⚙️</div>
+              <h3>운영 방식</h3>
+              <p>
+                학기 단위 스쿼드(팀) 기반으로 운영하며, 주간 스프린트와 월간 데모데이를
+                통해 실행을 점검합니다.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">💡</div>
+              <h3>활동 철학</h3>
+              <p>
+                완벽한 아이디어보다 빠른 실험을 중시합니다. “작게 만들고, 빨리 검증하고,
+                함께 개선한다”가 핵심입니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 주요 활동 -->
+      <section id="activities" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">주요 활동</h2>
+          <p class="section-subtitle">창업 역량을 키우는 4가지 핵심 프로그램</p>
+          <div class="cards">
+            <article class="card">
+              <div class="icon">🧪</div>
+              <h3>프로젝트 진행</h3>
+              <p>문제정의 → MVP 제작 → 사용자 인터뷰 → 피봇까지 실제로 경험합니다.</p>
+            </article>
+            <article class="card">
+              <div class="icon">📘</div>
+              <h3>스터디</h3>
+              <p>린스타트업, PMF, 비즈니스모델, 투자유치 등 핵심 주제를 함께 학습합니다.</p>
+            </article>
+            <article class="card">
+              <div class="icon">🧭</div>
+              <h3>멘토링</h3>
+              <p>현직 창업가/VC/PO 멘토와 정기 세션을 통해 프로젝트 방향을 고도화합니다.</p>
+            </article>
+            <article class="card">
+              <div class="icon">🤝</div>
+              <h3>네트워킹</h3>
+              <p>교내외 창업 커뮤니티와 교류하며 팀빌딩, 협업, 인사이트 공유를 진행합니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 성과 및 사례 -->
+      <section id="achievements" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">성과 및 사례</h2>
+          <p class="section-subtitle">숫자와 결과로 증명하는 동아리의 성장</p>
+          <div class="cards">
+            <article class="card">
+              <div class="icon">🏆</div>
+              <h3>수상 경력</h3>
+              <p>교내 창업경진대회 최우수상 2회, 지역 대학 연합 해커톤 대상 1회를 달성했습니다.</p>
+            </article>
+            <article class="card">
+              <div class="icon">🏢</div>
+              <h3>실제 창업 사례</h3>
+              <p>동아리 출신 5개 팀이 법인을 설립하고, 초기 고객을 확보해 서비스를 운영 중입니다.</p>
+            </article>
+            <article class="card">
+              <div class="icon">📈</div>
+              <h3>프로젝트 결과</h3>
+              <p>누적 24개 프로젝트 중 11개가 실사용자 100명 이상을 확보하며 검증을 진행했습니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 모집 안내 -->
+      <section id="recruitment" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">모집 안내</h2>
+          <p class="section-subtitle">열정이 있다면 전공/학년 무관, 누구나 지원 가능합니다.</p>
+
+          <div class="cards">
+            <article class="card">
+              <div class="icon">👥</div>
+              <h3>모집 대상</h3>
+              <p>창업, 사이드프로젝트, 서비스 기획/개발/디자인/마케팅에 관심 있는 대학생</p>
+            </article>
+            <article class="card">
+              <div class="icon">📝</div>
+              <h3>지원 방법</h3>
+              <p>하단 구글폼 제출 → 간단한 인터뷰(15분) → 최종 합류 안내</p>
+            </article>
+            <article class="card">
+              <div class="icon">📆</div>
+              <h3>일정</h3>
+              <div class="timeline">
+                <div class="timeline-item"><strong>모집:</strong> 3/25 ~ 4/7</div>
+                <div class="timeline-item"><strong>인터뷰:</strong> 4/9 ~ 4/11</div>
+                <div class="timeline-item"><strong>OT:</strong> 4/14</div>
+              </div>
+            </article>
+          </div>
+
+          <p style="margin-top: 1.3rem; color: var(--muted)">
+            * 정확한 일정은 학기 운영 상황에 따라 일부 조정될 수 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- 문의 및 지원 -->
+      <section id="contact" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">문의 및 지원</h2>
+          <p class="section-subtitle">궁금한 점이 있다면 언제든 편하게 연락하세요.</p>
+          <div class="contact-grid">
+            <article class="contact-box">
+              <h3>지원 링크</h3>
+              <ul class="contact-list">
+                <li>
+                  이메일:
+                  <a href="mailto:unistart.club@example.com">unistart.club@example.com</a>
+                </li>
+                <li>
+                  구글폼:
+                  <a href="https://forms.gle/example" target="_blank" rel="noopener noreferrer"
+                    >https://forms.gle/example</a
+                  >
+                </li>
+              </ul>
+            </article>
+            <article class="contact-box">
+              <h3>SNS</h3>
+              <ul class="contact-list">
+                <li>
+                  Instagram:
+                  <a href="https://instagram.com/unistart" target="_blank" rel="noopener noreferrer"
+                    >@unistart</a
+                  >
+                </li>
+                <li>
+                  Notion:
+                  <a href="https://notion.so/example" target="_blank" rel="noopener noreferrer"
+                    >활동 아카이브 보기</a
+                  >
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 UNISTART Startup Club. All rights reserved.</p>
+        <p>문의: unistart.club@example.com | 인스타그램 @unistart</p>
+      </div>
+    </footer>
+
+    <script>
+      // 모바일 메뉴 토글
+      const navToggle = document.getElementById("navToggle");
+      const navMenu = document.getElementById("navMenu");
+
+      navToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("open");
+      });
+
+      // 네비게이션/버튼 클릭 시 부드럽게 스크롤 + 모바일 메뉴 닫기
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const targetId = link.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          if (!targetElement) return;
+
+          event.preventDefault();
+          targetElement.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+
+          navMenu.classList.remove("open");
+        });
+      });
+
+      // 스크롤 진입 애니메이션 (IntersectionObserver)
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target); // 한 번만 실행
+            }
+          });
+        },
+        {
+          threshold: 0.16,
+        }
+      );
+
+      revealElements.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
